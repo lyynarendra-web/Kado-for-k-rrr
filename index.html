@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kak R! 🎮💖</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hearts-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+            display: none;
+        }
+
+        .heart {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 71, 87, 0.6);
+            animation: animateHeart 25s linear infinite;
+            bottom: -150px;
+            transform: rotate(45deg);
+        }
+
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 71, 87, 0.6);
+            border-radius: 50%;
+        }
+
+        .heart::before { left: -10px; }
+        .heart::after { top: -10px; }
+
+        @keyframes animateHeart {
+            0% {
+                transform: translateY(0) rotate(45deg);
+                opacity: 1;
+                border-radius: 0;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(725deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+
+        #game-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .game-header {
+            margin-bottom: 15px;
+            background: rgba(255, 71, 87, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid #ff4757;
+        }
+
+        #gameCanvas {
+            background: #1e1e1e;
+            border: 4px solid #ff4757;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+            max-width: 100%;
+            cursor: pointer;
+        }
+
+        .instructions {
+            margin-top: 15px;
+            color: #ffa502;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        #surprise-container {
+            display: none;
+            max-width: 550px;
+            width: 90%;
+            background: rgba(30, 30, 30, 0.75);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+            animation: scaleUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .game-over-title {
+            color: #ff4757;
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+        }
+
+        .meta-tag {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hbd-title {
+            color: #2ed573;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(46, 213, 115, 0.4);
+        }
+
+        .video-box {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            background-color: #000;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .long-text {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: left;
+            line-height: 1.7;
+            font-size: 15px;
+            color: #f1f2f6;
+            border-left: 5px solid #ff4757;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .long-text p {
+            margin-bottom: 15px;
+        }
+        
+        .long-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-style: italic;
+            text-align: right;
+            color: #ffa502;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn-start {
+            margin-bottom: 15px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            border: none;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            transition: 0.2s;
+        }
+        
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.6);
+        }
+
+        #surprise-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        #surprise-container::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="hbd-sound" src="sound-hbd.mp3" loop></audio>
+
+    <div class="hearts-background" id="hearts-bg"></div>
+
+    <div id="game-container">
+        <div class="game-header">
+            <h2 style="color: #fff; font-size: 16px; letter-spacing: 1px;">FOR: <span style="color: #ff4757; font-weight: bold;">KAK R</span> 💖</h2>
+        </div>
+        <button class="btn-start" onclick="startGame()">Mulai Game 🎮</button>
+        <canvas id="gameCanvas" width="360" height="360"></canvas>
+        <p class="instructions">Mainkan sebentar sampai GAME OVER yaa!</p>
+        <p class="instructions" style="font-size: 11px; color: #aaa; margin-top: 5px;">
+            (Gunakan tombol arah di keyboard, atau ketuk area atas/bawah/kiri/kanan pada box game jika di HP)
+        </p>
+    </div>
+
+    <div id="surprise-container">
+        <div class="game-over-title">GAME OVER 🎮</div>
+        <div class="meta-tag">Spesial buat Kak R</div>
+        <div class="hbd-title">🎉 Happy Birthday! 🎉</div>
+        
+        <video id="funny-video" class="video-box" controls playsinline>
+            <source src="video-lucu.mp4" type="video/mp4">
+            Browser kamu tidak mendukung pemutaran video langsung.
+        </video>
+
+        <div class="long-text">
+            <p><strong>Hi Kak R,</strong></p>
+            <p>Yahhh gamenya malah game over... Tapi tenang aja, sengaja dibikin serusak itu kok gamenya biar Kak R cepet kalah dan bisa langsung liat kejutan ini! HAHAHA 😜</p>
+            <p>Selamat ulang tahun yaaa! Semoga di umur yang baru ini kakak selalu dikasih kebahagiaan, kemudahan dalam segala urusan, dan rezeki yang lancar. Aku juga mau pesen: <strong>jangan lupa buat selalu jaga kesehatan yaaa!</strong> Jangan kecapekan, makan yang teratur, dan istirahat yang cukup. Aku ga mau liat kamu drop atau sakit.</p>
+            <p>Makasih ya udah hadir dan selalu jadi orang yang paling spesial. Semoga video lucu di atas bisa bikin kakak senyum-senyum atau bahkan ketawa ngakak hari ini! Have an amazing birthday, Kak R! 🎂🥳✨</p>
+            
+            <div class="signature">From: Pacar Sylus 🖤</div>
+        </div>
+    </div>
+
+    <script>
+        const heartsBg = document.getElementById('hearts-bg');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 15 + 's';
+            heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            const size = Math.random() * 15 + 15;
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            heartsBg.appendChild(heart);
+        }
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const gridSize = 20;
+        let snake = [{x: 180, y: 180}];
+        let direction = {x: 0, y: 0};
+        let food = {x: 80, y: 80};
+        let gameInterval;
+        let gameStarted = false;
+
+        function startGame() {
+            if (gameStarted) return;
+            gameStarted = true;
+            direction = {x: gridSize, y: 0};
+            gameInterval = setInterval(updateGame, 50);
+        }
+
+        window.addEventListener('keydown', e => {
+            if(!gameStarted && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
+                startGame();
+            }
+            switch(e.key) {
+                case 'ArrowUp': if(direction.y === 0) direction = {x: 0, y: -gridSize}; break;
+                case 'ArrowDown': if(direction.y === 0) direction = {x: 0, y: gridSize}; break;
+                case 'ArrowLeft': if(direction.x === 0) direction = {x: -gridSize, y: 0}; break;
+                case 'ArrowRight': if(direction.x === 0) direction = {x: gridSize, y: 0}; break;
+            }
+        });
+
+        canvas.addEventListener('click', (e) => {
+            if(!gameStarted) { startGame(); return; }
+            const rect = canvas.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const clickY = e.clientY - rect.top;
+            
+            if (clickY < 100) direction = {x: 0, y: -gridSize};
+            else if (clickY > 260) direction = {x: 0, y: gridSize};
+            else if (clickX < 100) direction = {x: -gridSize, y: 0};
+            else if (clickX > 260) direction = {x: gridSize, y: 0};
+        });
+
+        function updateGame() {
+            const head = {x: snake[0].x + direction.x, y: snake[0].y + direction.y};
+            
+            if (head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height) {
+                return triggerGameOver();
+            }
+
+            for (let part of snake) {
+                if (head.x === part.x && head.y === part.y) return triggerGameOver();
+            }
+
+            snake.unshift(head);
+            
+            if (head.x === food.x && head.y === food.y) {
+                generateFood();
+            } else {
+                snake.pop();
+            }
+
+            draw();
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#ff4757';
+            ctx.beginPath();
+            ctx.arc(food.x + gridSize/2, food.y + gridSize/2, gridSize/2 - 2, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.fillStyle = '#2ed573';
+            snake.forEach((part, index) => {
+                ctx.fillRect(part.x, part.y, gridSize - 2, gridSize - 2);
+            });
+        }
+
+        function generateFood() {
+            food.x = Math.floor(Math.random() * (canvas.width / gridSize)) * gridSize;
+            food.y = Math.floor(Math.random() * (canvas.height / gridSize)) * gridSize;
+        }
+
+        function triggerGameOver() {
+            clearInterval(gameInterval);
+            
+            document.getElementById('game-container').style.display = 'none';
+            document.getElementById('surprise-container').style.display = 'block';
+            document.getElementById('hearts-bg').style.display = 'block';
+            
+            const sound = document.getElementById('hbd-sound');
+            sound.play().catch(e => console.log("Audio play blocked"));
+
+            const video = document.getElementById('funny-video');
+            video.play().catch(e => console.log("Video play blocked"));
+        }
+
+        draw();
+    </script>
+</body>
+</html>
