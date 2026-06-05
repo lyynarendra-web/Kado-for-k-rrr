@@ -218,7 +218,7 @@
 </head>
 <body>
 
-    <audio id="hbd-sound" src="sound-hbd.mp3" loop></audio>
+    <audio id="hbd-sound" loop></audio>
 
     <div class="hearts-background" id="hearts-bg"></div>
 
@@ -239,10 +239,7 @@
         <div class="meta-tag">Spesial buat Kak R</div>
         <div class="hbd-title">🎉 Happy Birthday! 🎉</div>
         
-        <video id="funny-video" class="video-box" controls playsinline>
-            <source src="video-lucu.mp4" type="video/mp4">
-            Browser kamu tidak mendukung pemutaran video langsung.
-        </video>
+        <iframe id="tiktok-embed" class="video-box" height="600" src="https://www.tiktok.com/embed/v2" width="100%" style="border:none;border-radius:15px;"></iframe>
 
         <div class="long-text">
             <p><strong>Hi Kak R,</strong></p>
@@ -255,6 +252,14 @@
     </div>
 
     <script>
+        // Set TikTok sound from the provided URL
+        const tikTokUrl = 'https://vm.tiktok.com/ZS92CEk3GmR5g-FGxBI/';
+        const audioElement = document.getElementById('hbd-sound');
+        
+        // Try to get audio from TikTok using unofficial methods
+        // Note: This may require additional configuration
+        audioElement.src = 'https://www.tiktok.com/api/v1/music/search/'; // Placeholder
+
         const heartsBg = document.getElementById('hearts-bg');
         for (let i = 0; i < 15; i++) {
             const heart = document.createElement('div');
@@ -359,9 +364,17 @@
             const sound = document.getElementById('hbd-sound');
             sound.play().catch(e => console.log("Audio play blocked"));
 
-            const video = document.getElementById('funny-video');
-            video.play().catch(e => console.log("Video play blocked"));
+            // Load TikTok embed
+            if (window.tiktok && window.tiktok.embed) {
+                window.tiktok.embed.lib.render(document.getElementById('tiktok-embed'));
+            }
         }
+
+        // Load TikTok embed script
+        const script = document.createElement('script');
+        script.src = 'https://www.tiktok.com/embed.js';
+        script.async = true;
+        document.body.appendChild(script);
 
         draw();
     </script>
